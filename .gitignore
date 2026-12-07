@@ -1,0 +1,18 @@
+# Base de donnees SQLite (donnees locales)
+*.db
+*.db-journal
+
+# Mots de passe Mosquitto (a creer localement avec mosquitto_passwd)
+passwd.txt
+passwordfile
+
+# Identifiants Node-RED (chiffres, generes localement)
+flows_cred.json
+
+# Certificats TLS
+*.key
+*.crt
+*.pem
+
+# Fichiers temporaires
+*.log
