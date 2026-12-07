@@ -1,0 +1,1444 @@
+[
+    {
+        "id": "de2be987aacafa41",
+        "type": "tab",
+        "label": "Flux 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "18ba58239b25bb97",
+        "type": "mqtt in",
+        "z": "de2be987aacafa41",
+        "name": "",
+        "topic": "SmartLight/+/LDR",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "614ef2aa1246f01a",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 90,
+        "y": 160,
+        "wires": [
+            [
+                "731a6d1d0f54b0c2",
+                "d83912807bea178f",
+                "96d9bc0f8fae2c60"
+            ]
+        ]
+    },
+    {
+        "id": "8669bf2ee3c2a3b7",
+        "type": "ui_gauge",
+        "z": "de2be987aacafa41",
+        "name": "",
+        "group": "eddb616693a3d44d",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Escalier",
+        "label": "units",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "4096",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#a91414"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 840,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "2accfb9ebc266d56",
+        "type": "mqtt in",
+        "z": "de2be987aacafa41",
+        "name": "",
+        "topic": "SmartLight/+/PIR",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "614ef2aa1246f01a",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 500,
+        "wires": [
+            [
+                "14b1effe810d899c",
+                "d83912807bea178f",
+                "5a2aa7849a354beb"
+            ]
+        ]
+    },
+    {
+        "id": "148dbfb78961a2c9",
+        "type": "function",
+        "z": "de2be987aacafa41",
+        "name": "Mvt détecté Escalier",
+        "func": "if (msg.payload == 1) {\n    msg.payload = \"Mouvement détecté\";\n} else {\n    msg.payload = \"Aucun mouvement\";\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 680,
+        "y": 560,
+        "wires": [
+            [
+                "1a0f28b6eb895a49"
+            ]
+        ]
+    },
+    {
+        "id": "1a0f28b6eb895a49",
+        "type": "ui_text",
+        "z": "de2be987aacafa41",
+        "group": "674336aa53b6ca74",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Mouvement Escaliers :",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 980,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "240a22367745aafc",
+        "type": "ui_chart",
+        "z": "de2be987aacafa41",
+        "name": "",
+        "group": "674336aa53b6ca74",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "label": "Historique mouvement_Escalier",
+        "chartType": "line",
+        "legend": "true",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "0",
+        "ymax": "1",
+        "removeOlder": "10",
+        "removeOlderPoints": "",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#147dc8",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 810,
+        "y": 460,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c79b462bc23c6e3b",
+        "type": "mqtt out",
+        "z": "de2be987aacafa41",
+        "name": "",
+        "topic": "SmartLight/escalier/commande",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "614ef2aa1246f01a",
+        "x": 870,
+        "y": 1080,
+        "wires": []
+    },
+    {
+        "id": "bb2bc1a7e5035af7",
+        "type": "mqtt out",
+        "z": "de2be987aacafa41",
+        "name": "",
+        "topic": "SmartLight/escalier/mode",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "614ef2aa1246f01a",
+        "x": 1190,
+        "y": 1540,
+        "wires": []
+    },
+    {
+        "id": "1b9464985fe66e05",
+        "type": "mqtt in",
+        "z": "de2be987aacafa41",
+        "name": "",
+        "topic": "SmartLight/+/statut",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "614ef2aa1246f01a",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 170,
+        "y": 1000,
+        "wires": [
+            [
+                "a93ca3e0a0575bab",
+                "fa07ef39dc1fbc0f",
+                "d83912807bea178f",
+                "aa366e4b0ef5e90c",
+                "ea8566977acdff0d"
+            ]
+        ]
+    },
+    {
+        "id": "8ec0c085b72869cc",
+        "type": "ui_text",
+        "z": "de2be987aacafa41",
+        "group": "674336aa53b6ca74",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "État lampe  Escalier",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 910,
+        "y": 1240,
+        "wires": []
+    },
+    {
+        "id": "d9a8880faabc6cbf",
+        "type": "ui_template",
+        "z": "de2be987aacafa41",
+        "group": "674336aa53b6ca74",
+        "name": "",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "format": "<div layout=\"row\" layout-align=\"start center\">\n  <span>AUTO</span>\n  <md-switch ng-model=\"manuel\"\n             ng-change=\"send({payload: manuel ? 'MANUEL' : 'AUTO'})\"\n             aria-label=\"mode\" style=\"margin:0 10px\"></md-switch>\n  <span>MANUEL</span>\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 820,
+        "y": 1540,
+        "wires": [
+            [
+                "bb2bc1a7e5035af7"
+            ]
+        ]
+    },
+    {
+        "id": "a93ca3e0a0575bab",
+        "type": "ui_template",
+        "z": "de2be987aacafa41",
+        "group": "674336aa53b6ca74",
+        "name": "template",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "format": "<div layout=\"row\" layout-align=\"start center\">\n    <span>OFF</span>\n    <md-switch ng-model=\"allume\" ng-change=\"send({payload: allume ? 'ON' : 'OFF'})\" aria-label=\"lampe\"\n        style=\"margin:0 10px\"></md-switch>\n    <span>ON</span>\n</div>\n<script>\n    scope.$watch('msg', function(msg) {\n  if (msg) { scope.allume = (msg.payload == 'ON'); }\n});\n</script>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 560,
+        "y": 1080,
+        "wires": [
+            [
+                "c79b462bc23c6e3b"
+            ]
+        ]
+    },
+    {
+        "id": "5640bb9c513fc5e6",
+        "type": "function",
+        "z": "de2be987aacafa41",
+        "name": "function 2",
+        "func": "if (msg.payload == \"MANUEL\") {\n    msg.payload = { group: { hide: [\"Home_Capteurs\"], show: [\"Home_Commande\"] } };\n} else {\n    msg.payload = { group: { hide: [\"Home_Commande\"], show: [\"Home_Capteurs\"] } };\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 1540,
+        "wires": [
+            [
+                "d9a8880faabc6cbf",
+                "16fb43db8bf3003a",
+                "b08cbb253195b988"
+            ]
+        ]
+    },
+    {
+        "id": "16fb43db8bf3003a",
+        "type": "ui_ui_control",
+        "z": "de2be987aacafa41",
+        "name": "",
+        "events": "all",
+        "x": 820,
+        "y": 1460,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "38cde42b0dc854ca",
+        "type": "inject",
+        "z": "de2be987aacafa41",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "AUTO",
+        "payloadType": "str",
+        "x": 270,
+        "y": 1540,
+        "wires": [
+            [
+                "5640bb9c513fc5e6"
+            ]
+        ]
+    },
+    {
+        "id": "731a6d1d0f54b0c2",
+        "type": "debug",
+        "z": "de2be987aacafa41",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 840,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "efe7f92f12839eca",
+        "type": "sqlite",
+        "z": "de2be987aacafa41",
+        "mydb": "9b67eff78e27221a",
+        "sqlquery": "fixed",
+        "sql": "CREATE TABLE IF NOT EXISTS mesures (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  date TEXT,\n  zone TEXT,\n  mouvement INTEGER,\n  luminosite INTEGER,\n  lampe INTEGER,\n  mode TEXT\n);\n",
+        "name": "",
+        "x": 630,
+        "y": 1780,
+        "wires": [
+            [
+                "9d9eac5ad156a1ef"
+            ]
+        ]
+    },
+    {
+        "id": "0912ac08753045db",
+        "type": "inject",
+        "z": "de2be987aacafa41",
+        "name": "Créer Table",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 270,
+        "y": 1780,
+        "wires": [
+            [
+                "efe7f92f12839eca"
+            ]
+        ]
+    },
+    {
+        "id": "9d9eac5ad156a1ef",
+        "type": "debug",
+        "z": "de2be987aacafa41",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 860,
+        "y": 1780,
+        "wires": []
+    },
+    {
+        "id": "14b1effe810d899c",
+        "type": "debug",
+        "z": "de2be987aacafa41",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 560,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "fa07ef39dc1fbc0f",
+        "type": "debug",
+        "z": "de2be987aacafa41",
+        "name": "debug 6",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 860,
+        "y": 900,
+        "wires": []
+    },
+    {
+        "id": "d83912807bea178f",
+        "type": "function",
+        "z": "de2be987aacafa41",
+        "name": "Préparer paramètres SQL",
+        "func": "function versNombre(v) {\n    let s = String(v).trim().toUpperCase();\n    return (s === \"1\" || s === \"ON\" || s === \"TRUE\") ? 1 : 0;\n}\n\nlet morceaux = msg.topic.split(\"/\");\nlet zone = morceaux[1].toLowerCase();\nlet grandeur = morceaux[2].toLowerCase();\n\nlet etats = context.get(\"etats\") || {};\nlet derniers = context.get(\"derniers\") || {};\nlet etat = etats[zone] || {};\nlet dernier = derniers[zone] || {};\n\nif (grandeur === \"ldr\") {\n    etat.luminosite = Number(msg.payload);\n} else if (grandeur === \"pir\") {\n    etat.mouvement = versNombre(msg.payload);\n} else if (grandeur === \"statut\") {\n    etat.lampe = versNombre(msg.payload);\n}\n\netats[zone] = etat;\ncontext.set(\"etats\", etats);\n\nif (etat.luminosite === undefined ||\n    etat.mouvement === undefined ||\n    etat.lampe === undefined) {\n    return null;\n}\n\nlet maintenant = Date.now();\nlet change = (etat.mouvement !== dernier.mouvement) ||\n             (etat.lampe !== dernier.lampe);\nlet assezTemps = (maintenant - (dernier.t || 0)) > 10000;\n\nif (!change && !assezTemps) {\n    return null;\n}\n\nderniers[zone] = {\n    mouvement: etat.mouvement,\n    lampe: etat.lampe,\n    t: maintenant\n};\ncontext.set(\"derniers\", derniers);\n\nmsg.params = {\n    $date: new Date(maintenant).toISOString(),\n    $zone: zone,\n    $mouvement: etat.mouvement,\n    $luminosite: etat.luminosite,\n    $lampe: etat.lampe\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1810,
+        "y": 480,
+        "wires": [
+            [
+                "07b0c9bd1a09a05e"
+            ]
+        ]
+    },
+    {
+        "id": "07b0c9bd1a09a05e",
+        "type": "sqlite",
+        "z": "de2be987aacafa41",
+        "mydb": "9b67eff78e27221a",
+        "sqlquery": "prepared",
+        "sql": "INSERT INTO mesures (date, zone, mouvement, luminosite, lampe)\nVALUES ($date, $zone, $mouvement, $luminosite, $lampe);",
+        "name": "",
+        "x": 2130,
+        "y": 480,
+        "wires": [
+            [
+                "4cd32c421f22c1d8"
+            ]
+        ]
+    },
+    {
+        "id": "4cd32c421f22c1d8",
+        "type": "debug",
+        "z": "de2be987aacafa41",
+        "name": "debug 7",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2380,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "c011747cb5fb7143",
+        "type": "inject",
+        "z": "de2be987aacafa41",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 270,
+        "y": 1880,
+        "wires": [
+            [
+                "186672741e34d560"
+            ]
+        ]
+    },
+    {
+        "id": "186672741e34d560",
+        "type": "sqlite",
+        "z": "de2be987aacafa41",
+        "mydb": "9b67eff78e27221a",
+        "sqlquery": "fixed",
+        "sql": "SELECT * FROM mesures ORDER BY id DESC LIMIT 10;",
+        "name": "",
+        "x": 630,
+        "y": 1880,
+        "wires": [
+            [
+                "eaec409868dcade6"
+            ]
+        ]
+    },
+    {
+        "id": "eaec409868dcade6",
+        "type": "debug",
+        "z": "de2be987aacafa41",
+        "name": "debug 8",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 860,
+        "y": 1880,
+        "wires": []
+    },
+    {
+        "id": "faae182e1578bb9f",
+        "type": "inject",
+        "z": "de2be987aacafa41",
+        "name": "Rafraîchir historique",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "10",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 260,
+        "y": 2000,
+        "wires": [
+            [
+                "603ee41497b1b0a9",
+                "59e153b7840132e8"
+            ]
+        ]
+    },
+    {
+        "id": "603ee41497b1b0a9",
+        "type": "sqlite",
+        "z": "de2be987aacafa41",
+        "mydb": "9b67eff78e27221a",
+        "sqlquery": "fixed",
+        "sql": "SELECT date, luminosite FROM mesures WHERE zone = 'escalier' ORDER BY id DESC LIMIT 360;",
+        "name": "SELECT",
+        "x": 600,
+        "y": 2000,
+        "wires": [
+            [
+                "2b753423d0f15066"
+            ]
+        ]
+    },
+    {
+        "id": "2b753423d0f15066",
+        "type": "function",
+        "z": "de2be987aacafa41",
+        "name": "mise en forme",
+        "func": "if (!Array.isArray(msg.payload)) {\n    return null;\n}\n\nlet minutes = 15;\nlet limite = Date.now() - minutes * 60 * 1000;\n\nlet points = msg.payload.reverse()\n    .map(function (l) {\n        return { x: new Date(l.date).getTime(), y: l.luminosite };\n    })\n    .filter(function (p) {\n        return p.x >= limite;\n    });\n\nmsg.payload = [{\n    series: [\"Luminosité\"],\n    data: [points],\n    labels: [\"\"]\n}];\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 980,
+        "y": 2000,
+        "wires": [
+            [
+                "b4fc98f6b8d7db6a",
+                "d63c2b1fe3bdf036"
+            ]
+        ]
+    },
+    {
+        "id": "b4fc98f6b8d7db6a",
+        "type": "ui_chart",
+        "z": "de2be987aacafa41",
+        "name": "",
+        "group": "eddb616693a3d44d",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "label": "Historique luminosité_Escalier",
+        "chartType": "line",
+        "legend": "true",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "0",
+        "ymax": "4095",
+        "removeOlder": "1",
+        "removeOlderPoints": "",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 1330,
+        "y": 1960,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d63c2b1fe3bdf036",
+        "type": "debug",
+        "z": "de2be987aacafa41",
+        "name": "debug 9",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1260,
+        "y": 2060,
+        "wires": []
+    },
+    {
+        "id": "0b05694e395bd280",
+        "type": "sqlite",
+        "z": "de2be987aacafa41",
+        "mydb": "9b67eff78e27221a",
+        "sqlquery": "fixed",
+        "sql": "SELECT date, zone, luminosite, lampe FROM mesures ORDER BY id ASC;",
+        "name": "Lire mesures énergie",
+        "x": 1940,
+        "y": 1780,
+        "wires": [
+            [
+                "91a1f7a26958d617"
+            ]
+        ]
+    },
+    {
+        "id": "91a1f7a26958d617",
+        "type": "function",
+        "z": "de2be987aacafa41",
+        "name": "calcule d'énergie ",
+        "func": "if (!Array.isArray(msg.payload)) {\n    return Array(9).fill({ payload: \"0.000\" });\n}\n\nlet PUISSANCE = 10;\nlet SEUIL = 2000;\nlet MAX_PAS = 15;\n\nfunction calculer(lignes) {\n    let secondesSombre = 0;\n    let secondesAllumee = 0;\n    for (let i = 0; i < lignes.length - 1; i++) {\n        let t1 = new Date(lignes[i].date).getTime();\n        let t2 = new Date(lignes[i + 1].date).getTime();\n        let pas = Math.min((t2 - t1) / 1000, MAX_PAS);\n        if (lignes[i].luminosite < SEUIL) {\n            secondesSombre = secondesSombre + pas;\n        }\n        if (lignes[i].lampe === 1) {\n            secondesAllumee = secondesAllumee + pas;\n        }\n    }\n    let reference = PUISSANCE * secondesSombre / 3600;\n    let consommee = PUISSANCE * secondesAllumee / 3600;\n    let economisee = Math.max(0, reference - consommee);\n    return { reference: reference, consommee: consommee, economisee: economisee };\n}\n\nlet esc = calculer(msg.payload.filter(function (r) { return r.zone === \"escalier\"; }));\nlet coul = calculer(msg.payload.filter(function (r) { return r.zone === \"couloir\"; }));\n\nlet refTotal = esc.reference + coul.reference;\nlet consoTotal = esc.consommee + coul.consommee;\nlet ecoTotal = Math.max(0, refTotal - consoTotal);\n\nfunction fmt(v) { return { payload: v.toFixed(3) }; }\n\nreturn [\n    fmt(esc.reference), fmt(esc.consommee), fmt(esc.economisee),\n    fmt(coul.reference), fmt(coul.consommee), fmt(coul.economisee),\n    fmt(refTotal), fmt(consoTotal), fmt(ecoTotal)\n];",
+        "outputs": 9,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2270,
+        "y": 1780,
+        "wires": [
+            [
+                "4864c50d611a21c8"
+            ],
+            [
+                "e0986a0e77771968"
+            ],
+            [
+                "667ac2ab4fa0c7bc"
+            ],
+            [
+                "49c657f59b328182"
+            ],
+            [
+                "a0efc510087ba40a"
+            ],
+            [
+                "c3a7c0d2afc86aac"
+            ],
+            [
+                "cbf56a5df70b592f"
+            ],
+            [
+                "f5375a7be0068597"
+            ],
+            [
+                "d7d8d31061ea6bcb"
+            ]
+        ]
+    },
+    {
+        "id": "41acc7bb963971e9",
+        "type": "inject",
+        "z": "de2be987aacafa41",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "10",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 1670,
+        "y": 1780,
+        "wires": [
+            [
+                "0b05694e395bd280"
+            ]
+        ]
+    },
+    {
+        "id": "4864c50d611a21c8",
+        "type": "ui_text",
+        "z": "de2be987aacafa41",
+        "group": "2d16830d51135443",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Escalier — Consommation de référence",
+        "format": "{{msg.payload}} Wh",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 2680,
+        "y": 1540,
+        "wires": []
+    },
+    {
+        "id": "e0986a0e77771968",
+        "type": "ui_text",
+        "z": "de2be987aacafa41",
+        "group": "2d16830d51135443",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Escalier — Consommation réelle",
+        "format": "{{msg.payload}} Wh",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 2760,
+        "y": 1600,
+        "wires": []
+    },
+    {
+        "id": "667ac2ab4fa0c7bc",
+        "type": "ui_text",
+        "z": "de2be987aacafa41",
+        "group": "2d16830d51135443",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Escalier — Énergie économisée",
+        "format": "{{msg.payload}} Wh",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 2810,
+        "y": 1660,
+        "wires": []
+    },
+    {
+        "id": "49c657f59b328182",
+        "type": "ui_text",
+        "z": "de2be987aacafa41",
+        "group": "2d16830d51135443",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Couloir — Consommation de référence",
+        "format": "{{msg.payload}} Wh",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 2890,
+        "y": 1720,
+        "wires": []
+    },
+    {
+        "id": "a0efc510087ba40a",
+        "type": "ui_text",
+        "z": "de2be987aacafa41",
+        "group": "2d16830d51135443",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Couloir — Consommation réelle",
+        "format": "{{msg.payload}} Wh",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 2890,
+        "y": 1780,
+        "wires": []
+    },
+    {
+        "id": "c3a7c0d2afc86aac",
+        "type": "ui_text",
+        "z": "de2be987aacafa41",
+        "group": "2d16830d51135443",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Couloir — Énergie économisée",
+        "format": "{{msg.payload}} Wh",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 2870,
+        "y": 1840,
+        "wires": []
+    },
+    {
+        "id": "cbf56a5df70b592f",
+        "type": "ui_text",
+        "z": "de2be987aacafa41",
+        "group": "2d16830d51135443",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Total — Consommation de référence",
+        "format": "{{msg.payload}} Wh",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 2830,
+        "y": 1900,
+        "wires": []
+    },
+    {
+        "id": "d7d8d31061ea6bcb",
+        "type": "ui_text",
+        "z": "de2be987aacafa41",
+        "group": "2d16830d51135443",
+        "order": 8,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Total — Énergie économisée",
+        "format": "{{msg.payload}} Wh",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 2640,
+        "y": 2020,
+        "wires": []
+    },
+    {
+        "id": "f5375a7be0068597",
+        "type": "ui_text",
+        "z": "de2be987aacafa41",
+        "group": "2d16830d51135443",
+        "order": 7,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Total — Consommation réelle",
+        "format": "{{msg.payload}} Wh",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 2750,
+        "y": 1960,
+        "wires": []
+    },
+    {
+        "id": "d59b805ae2d01200",
+        "type": "mqtt out",
+        "z": "de2be987aacafa41",
+        "name": "",
+        "topic": "SmartLight/couloir/commande",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "614ef2aa1246f01a",
+        "x": 870,
+        "y": 1160,
+        "wires": []
+    },
+    {
+        "id": "aa366e4b0ef5e90c",
+        "type": "ui_template",
+        "z": "de2be987aacafa41",
+        "group": "674336aa53b6ca74",
+        "name": "",
+        "order": 8,
+        "width": 0,
+        "height": 0,
+        "format": "<div layout=\"row\" layout-align=\"start center\">\n    <span>OFF</span>\n    <md-switch ng-model=\"allume\" ng-change=\"send({payload: allume ? 'ON' : 'OFF'})\" aria-label=\"lampe\"\n        style=\"margin:0 10px\"></md-switch>\n    <span>ON</span>\n</div>\n<script>\n    scope.$watch('msg', function(msg) {\n  if (msg) { scope.allume = (msg.payload == 'ON'); }\n});\n</script>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 560,
+        "y": 1160,
+        "wires": [
+            [
+                "d59b805ae2d01200"
+            ]
+        ]
+    },
+    {
+        "id": "1d8c5329bd98d783",
+        "type": "mqtt out",
+        "z": "de2be987aacafa41",
+        "name": "",
+        "topic": "SmartLight/couloir/mode",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "614ef2aa1246f01a",
+        "x": 1190,
+        "y": 1620,
+        "wires": []
+    },
+    {
+        "id": "b08cbb253195b988",
+        "type": "ui_template",
+        "z": "de2be987aacafa41",
+        "group": "674336aa53b6ca74",
+        "name": "",
+        "order": 9,
+        "width": 0,
+        "height": 0,
+        "format": "<div layout=\"row\" layout-align=\"start center\">\n  <span>AUTO</span>\n  <md-switch ng-model=\"manuel\"\n             ng-change=\"send({payload: manuel ? 'MANUEL' : 'AUTO'})\"\n             aria-label=\"mode\" style=\"margin:0 10px\"></md-switch>\n  <span>MANUEL</span>\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 820,
+        "y": 1620,
+        "wires": [
+            [
+                "1d8c5329bd98d783"
+            ]
+        ]
+    },
+    {
+        "id": "96d9bc0f8fae2c60",
+        "type": "function",
+        "z": "de2be987aacafa41",
+        "name": "Zone LDR",
+        "func": "let zone = msg.topic.split(\"/\")[1].toLowerCase();\nif (zone === \"escalier\") return [msg, null];\nif (zone === \"couloir\") return [null, msg];\nreturn [null, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 410,
+        "y": 80,
+        "wires": [
+            [
+                "8669bf2ee3c2a3b7"
+            ],
+            [
+                "987a309c87783d85"
+            ]
+        ]
+    },
+    {
+        "id": "987a309c87783d85",
+        "type": "ui_gauge",
+        "z": "de2be987aacafa41",
+        "name": "",
+        "group": "eddb616693a3d44d",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Couloir",
+        "label": "units",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "4096",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#a91414"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 840,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "5a2aa7849a354beb",
+        "type": "function",
+        "z": "de2be987aacafa41",
+        "name": "Zone PIR",
+        "func": "let zone = msg.topic.split(\"/\")[1].toLowerCase();\nif (zone === \"escalier\") return [msg, null];\nif (zone === \"couloir\") return [null, msg];\nreturn [null, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 340,
+        "y": 580,
+        "wires": [
+            [
+                "148dbfb78961a2c9",
+                "240a22367745aafc"
+            ],
+            [
+                "41f910984d321c25",
+                "73efcf2d293d9395"
+            ]
+        ]
+    },
+    {
+        "id": "41f910984d321c25",
+        "type": "function",
+        "z": "de2be987aacafa41",
+        "name": "Mvt détecté Couloir",
+        "func": "if (msg.payload == 1) {\n    msg.payload = \"Mouvement détecté\";\n} else {\n    msg.payload = \"Aucun mouvement\";\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 670,
+        "y": 620,
+        "wires": [
+            [
+                "99986f9c6be275b2"
+            ]
+        ]
+    },
+    {
+        "id": "99986f9c6be275b2",
+        "type": "ui_text",
+        "z": "de2be987aacafa41",
+        "group": "674336aa53b6ca74",
+        "order": 7,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Mouvement Couloir :",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 980,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "ea8566977acdff0d",
+        "type": "function",
+        "z": "de2be987aacafa41",
+        "name": "Zone Statut",
+        "func": "let zone = msg.topic.split(\"/\")[1].toLowerCase();\nif (zone === \"escalier\") return [msg, null];\nif (zone === \"couloir\") return [null, msg];\nreturn [null, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 570,
+        "y": 1260,
+        "wires": [
+            [
+                "8ec0c085b72869cc"
+            ],
+            [
+                "3cf3a29a4ebcc450"
+            ]
+        ]
+    },
+    {
+        "id": "3cf3a29a4ebcc450",
+        "type": "ui_text",
+        "z": "de2be987aacafa41",
+        "group": "674336aa53b6ca74",
+        "order": 10,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "État lampe Couloir",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 910,
+        "y": 1320,
+        "wires": []
+    },
+    {
+        "id": "73efcf2d293d9395",
+        "type": "ui_chart",
+        "z": "de2be987aacafa41",
+        "name": "",
+        "group": "674336aa53b6ca74",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "label": "Historique mouvement_Couloir",
+        "chartType": "line",
+        "legend": "true",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "0",
+        "ymax": "1",
+        "removeOlder": "10",
+        "removeOlderPoints": "",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#147dc8",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 790,
+        "y": 680,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "59e153b7840132e8",
+        "type": "sqlite",
+        "z": "de2be987aacafa41",
+        "mydb": "9b67eff78e27221a",
+        "sqlquery": "fixed",
+        "sql": "SELECT date, luminosite FROM mesures WHERE zone = 'couloir' ORDER BY id DESC LIMIT 360;",
+        "name": "SELECT",
+        "x": 600,
+        "y": 2100,
+        "wires": [
+            [
+                "4eecd4b15be9fbf7"
+            ]
+        ]
+    },
+    {
+        "id": "4eecd4b15be9fbf7",
+        "type": "function",
+        "z": "de2be987aacafa41",
+        "name": "mise en forme",
+        "func": "if (!Array.isArray(msg.payload)) {\n    return null;\n}\n\nlet minutes = 15;\nlet limite = Date.now() - minutes * 60 * 1000;\n\nlet points = msg.payload.reverse()\n    .map(function (l) {\n        return { x: new Date(l.date).getTime(), y: l.luminosite };\n    })\n    .filter(function (p) {\n        return p.x >= limite;\n    });\n\nmsg.payload = [{\n    series: [\"Luminosité\"],\n    data: [points],\n    labels: [\"\"]\n}];\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 980,
+        "y": 2100,
+        "wires": [
+            [
+                "fd2dd7a8292beaba",
+                "d63c2b1fe3bdf036"
+            ]
+        ]
+    },
+    {
+        "id": "fd2dd7a8292beaba",
+        "type": "ui_chart",
+        "z": "de2be987aacafa41",
+        "name": "",
+        "group": "eddb616693a3d44d",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "label": "Historique luminosité_Couloir",
+        "chartType": "line",
+        "legend": "true",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "0",
+        "ymax": "4095",
+        "removeOlder": "1",
+        "removeOlderPoints": "",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 1320,
+        "y": 2160,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "614ef2aa1246f01a",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "localhost",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "eddb616693a3d44d",
+        "type": "ui_group",
+        "name": "",
+        "tab": "14f7b0fd07e110ad",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "674336aa53b6ca74",
+        "type": "ui_group",
+        "name": "",
+        "tab": "14f7b0fd07e110ad",
+        "order": 2,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "9b67eff78e27221a",
+        "type": "sqlitedb",
+        "db": "C:/smartlight/smartlight.db",
+        "mode": "RWC"
+    },
+    {
+        "id": "2d16830d51135443",
+        "type": "ui_group",
+        "name": "",
+        "tab": "14f7b0fd07e110ad",
+        "order": 4,
+        "disp": true,
+        "width": 5,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "14f7b0fd07e110ad",
+        "type": "ui_tab",
+        "name": "SmartLight dashboard",
+        "icon": "dashboard",
+        "order": 3,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "106fb9a551fd6214",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6",
+            "node-red-node-sqlite": "2.0.1"
+        }
+    }
+]
