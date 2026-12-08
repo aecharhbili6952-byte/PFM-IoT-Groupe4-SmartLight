@@ -11,12 +11,6 @@
 //  Regle AUTO : lampe ON si mouvement recent (< 10 s) ET LDR < 2000
 //  Publication PIR / LDR toutes les 2 s
 //  Topics MQTT : SmartLight/escalier/PIR, LDR, commande, mode, statut
-//  ------------------------------------------------------------
-//  VALEURS A REMPLACER (fictives dans ce depot) :
-//    - WIFI_SSID / WIFI_PASSWORD : le partage de connexion du telephone
-//    - MQTT_HOST : l'adresse IPv4 du PC sur ce partage (commande ipconfig)
-//    - MQTT_PASS : le mot de passe de l'utilisateur MQTT (voir mosquitto/)
-//  Le fichier avec les vraies valeurs reste sur le PC, jamais dans Git.
 // ============================================================
 
 #include <WiFi.h>
@@ -24,22 +18,18 @@
 #include "driver/gpio.h"
 #include "driver/rtc_io.h"
 
-// ================= A MODIFIER =================
-const char* WIFI_SSID     = "NOM_DU_PARTAGE";
-const char* WIFI_PASSWORD = "MOT_DE_PASSE_WIFI";
+const char* WIFI_SSID     = "smart";
+const char* WIFI_PASSWORD = "00000000";
 
-const char* MQTT_HOST     = "ADRESSE_IP_DU_PC";  // IPv4 du PC (commande ipconfig)
+const char* MQTT_HOST     = "10.38.175.207";    // IP du PC (commande ipconfig)
 const int   MQTT_PORT     = 1883;
 const char* MQTT_USER     = "esp32user";
-const char* MQTT_PASS     = "MOT_DE_PASSE_MQTT";
+const char* MQTT_PASS     = "smart1234";
 
 // true  = LDR seule (resistance interne de l'ESP32)
-// false = LDR + resistance externe de 10 kOhm   <-- montage actuel
-// Cablage : 3,3 V -> LDR -> GPIO32 -> resistance 10 kOhm -> GND
 const bool LDR_SANS_RESISTANCE = false;
 
 // false = LED branchees sans resistance (luminosite bridee, securite)
-// true  = chaque LED a une resistance de 220 Ohm ou plus en serie
 const bool LED_AVEC_RESISTANCE = true;
 
 const int SEUIL = 2000;                    // seuil de luminosite
