@@ -88,8 +88,8 @@ Lancer ngrok (le PC, Mosquitto et ngrok restent allumés pendant la démo) :
 ngrok tcp 1883
 ```
 
-Dans `wokwi/sketch.ino`, remplacer `MQTT_HOST` / `MQTT_PORT` par l’adresse et le port donnés par ngrok (l’adresse change à chaque redémarrage), et `MQTT_PASS` par le mot de passe MQTT. Puis lancer la simulation dans Wokwi.
+Dans `wokwi/sketch.ino`, remplacer l’adresse et le port donnés par ngrok (l’adresse change à chaque redémarrage), et le mot de passe MQTT. Puis lancer la simulation dans Wokwi.
 
 ## Valeurs fictives
 
-Ce dépôt ne contient **aucun mot de passe ni adresse IP réelle** : toutes les valeurs d’identification sont fictives et à remplacer localement. Les fichiers `smartlight.db`, `passwd.txt` et `flows_cred.json` ne sont jamais versionnés (voir `.gitignore`).
+Toutes les valeurs d’identification de ce dépôt sont fictives et à remplacer localement. Les fichiers `smartlight.db`, `passwd.txt` et `flows_cred.json` ne sont pas versionnés (voir `.gitignore`).
