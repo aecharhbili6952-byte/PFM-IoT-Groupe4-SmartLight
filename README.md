@@ -1,6 +1,6 @@
 # SmartLight — Éclairage intelligent hybride
 
-Projet de Fin de Module IoT — Groupe 4 — 3ᵉ Licence SI, Faculté des Sciences Semlalia (UCA, Marrakech), 2026/2027.
+Projet de Fin de Module IoT - Groupe 4 - 3ᵉ Licence SI, Faculté des Sciences Semlalia (UCA, Marrakech), 2026/2027.
 
 ## Le projet
 
