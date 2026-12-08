@@ -90,10 +90,6 @@ ngrok tcp 1883
 
 Dans `wokwi/sketch.ino`, remplacer `MQTT_HOST` / `MQTT_PORT` par l’adresse et le port donnés par ngrok (l’adresse change à chaque redémarrage), et `MQTT_PASS` par le mot de passe MQTT. Puis lancer la simulation dans Wokwi.
 
-## Limite connue
-
-En mode AUTO, la LED éclaire la LDR : la mesure de luminosité peut passer au-dessus du seuil alors que la pièce est sombre, et la lampe peut clignoter. C’est accepté comme limite connue du montage (décision du groupe).
-
 ## Valeurs fictives
 
 Ce dépôt ne contient **aucun mot de passe ni adresse IP réelle** : toutes les valeurs d’identification sont fictives et à remplacer localement. Les fichiers `smartlight.db`, `passwd.txt` et `flows_cred.json` ne sont jamais versionnés (voir `.gitignore`).
