@@ -11,12 +11,6 @@
 //  Regle AUTO : lampe ON si mouvement recent (< 10 s) ET LDR < 2000
 //  Publication PIR / LDR toutes les 2 s
 //  Topics MQTT : SmartLight/couloir/PIR, LDR, commande, mode, statut
-//  ------------------------------------------------------------
-//  VALEURS A REMPLACER (fictives dans ce depot) :
-//    - MQTT_HOST / MQTT_PORT : adresse et port donnes par ngrok
-//      (lancer `ngrok tcp 1883`, l'adresse change a chaque redemarrage)
-//    - MQTT_PASS : le mot de passe de l'utilisateur MQTT (voir mosquitto/)
-//  Le fichier avec les vraies valeurs reste sur le PC, jamais dans Git.
 // ============================================================
 
 #include <WiFi.h>
@@ -25,11 +19,12 @@
 const char* ssid = "Wokwi-GUEST";
 const char* password = "";
 
-// A modifier avec les valeurs donnees par ngrok
-const char* MQTT_HOST = "ADRESSE_NGROK";   // exemple : 0.tcp.eu.ngrok.io
-const int   MQTT_PORT = 0;                 // a remplacer par le port ngrok
+// A modifier avec les valeurs données par ngrok
+const char* MQTT_HOST = "0.tcp.eu.ngrok.io";
+const int MQTT_PORT = 12930;
+
 const char* MQTT_USER = "esp32user";
-const char* MQTT_PASS = "MOT_DE_PASSE_MQTT";
+const char* MQTT_PASS = "smart1234";
 
 const char* TOPIC_PIR      = "SmartLight/couloir/PIR";
 const char* TOPIC_LDR      = "SmartLight/couloir/LDR";
