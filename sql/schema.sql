@@ -4,7 +4,6 @@
 --  ------------------------------------------------------------
 --  Une seule table, avec une colonne zone :
 --    zone = 'escalier' (ESP32 reel) ou 'couloir' (Wokwi)
---  Le fichier smartlight.db n'est JAMAIS dans Git (donnees locales).
 -- ============================================================
 
 CREATE TABLE IF NOT EXISTS mesures (
